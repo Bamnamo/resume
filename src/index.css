@@ -1,0 +1,325 @@
+@import "tailwindcss";
+
+@theme {
+  --font-ow: "Barlow Condensed", "Chakra Petch", "Pretendard Variable", sans-serif;
+  --font-hud: "Chakra Petch", "Pretendard Variable", sans-serif;
+  --font-sans: "Pretendard Variable", "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  --color-ow-orange: #F99E1A;
+  --color-ow-cyan: #00C3FF;
+  --color-ow-navy: #1E2430;
+  --color-ow-surface: #E8EEF5;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #E8EEF5;
+    color: #1E2430;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    overflow-x: clip;
+    background: linear-gradient(135deg, #E4ECF5 0%, #F4F7FB 46%, #FFFFFF 100%);
+    color: #1E2430;
+  }
+
+  :focus-visible {
+    outline: 2px solid #F99E1A;
+    outline-offset: 2px;
+  }
+}
+
+/* 오버워치 전용 타이포그래피 */
+.font-ow {
+  font-family: var(--font-ow);
+}
+
+.font-hud {
+  font-family: var(--font-hud);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* 오버워치 평행사변형 Skew 유틸리티 (내부 역기울기로 가독성 유지) */
+.ow-skew {
+  transform: skewX(-12deg);
+}
+
+.ow-unskew {
+  transform: skewX(12deg);
+}
+
+/* 밝은 클린 SF 스튜디오 로비 배경 */
+.ow-studio-bg {
+  background:
+    radial-gradient(ellipse 68% 60% at 62% 46%, rgba(255, 255, 255, 0.96) 0%, rgba(232, 238, 245, 0.4) 58%, transparent 100%),
+    radial-gradient(circle at 82% 24%, rgba(0, 195, 255, 0.14) 0%, transparent 45%),
+    radial-gradient(circle at 14% 78%, rgba(249, 158, 26, 0.11) 0%, transparent 44%),
+    linear-gradient(135deg, #DDE6F0 0%, #EEF3F9 48%, #FFFFFF 100%);
+}
+
+.ow-studio-grid {
+  background-image:
+    linear-gradient(rgba(30, 36, 48, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(30, 36, 48, 0.035) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+/* 사선 코너 컷 */
+.ow-cut {
+  clip-path: polygon(
+    0 0,
+    calc(100% - 14px) 0,
+    100% 14px,
+    100% 100%,
+    14px 100%,
+    0 calc(100% - 14px)
+  );
+}
+
+/* GPU 가속 전용 애니메이션 */
+@keyframes heroFloat {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0);
+  }
+}
+
+@keyframes ringOrbit {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes ringOrbitReverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes pedestalPulse {
+  0%, 100% {
+    opacity: 0.72;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.03);
+  }
+}
+
+@keyframes panelSlideIn {
+  from {
+    opacity: 0;
+    transform: translate3d(32px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes modalPopIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.animate-hero-float {
+  animation: heroFloat 5.2s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-ring-slow {
+  animation: ringOrbit 36s linear infinite;
+  will-change: transform;
+}
+
+.animate-ring-reverse {
+  animation: ringOrbitReverse 24s linear infinite;
+  will-change: transform;
+}
+
+.animate-pedestal {
+  animation: pedestalPulse 4s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.animate-panel-slide {
+  animation: panelSlideIn 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: transform, opacity;
+}
+
+.animate-modal-pop {
+  animation: modalPopIn 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: transform, opacity;
+}
+
+/* 표준 스크롤바 (customize-scrollbar-color-and-thickness) */
+.ow-scroll {
+  --scrollbar-thumb: rgba(30, 36, 48, 0.45);
+  --scrollbar-track: #E8EEF5;
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+}
+
+@supports not (scrollbar-color: auto) {
+  .ow-scroll {
+    scrollbar-width: auto;
+  }
+
+  .ow-scroll::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  .ow-scroll::-webkit-scrollbar-track {
+    background: var(--scrollbar-track);
+  }
+
+  .ow-scroll::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb);
+    border-radius: 3px;
+  }
+}
+
+/* 네이티브 <dialog> Top-Layer 진입·퇴장 애니메이션 (animate-to-from-top-layer) */
+dialog.ow-dialog {
+  opacity: 0;
+  transition-property: opacity, transform, display, overlay;
+  transition-duration: 0.24s;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  transition-behavior: allow-discrete;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  dialog.ow-dialog {
+    transform: translate3d(20px, 0, 0) scale(0.98);
+  }
+}
+
+dialog.ow-dialog[open]:where(:not([data-closing])) {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  dialog.ow-dialog[open]:where(:not([data-closing])) {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@starting-style {
+  dialog.ow-dialog[open]:where(:not([data-closing])) {
+    opacity: 0;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    dialog.ow-dialog[open]:where(:not([data-closing])) {
+      transform: translate3d(20px, 0, 0) scale(0.98);
+    }
+  }
+}
+
+dialog.ow-dialog::backdrop {
+  background-color: rgb(30 36 48 / 0);
+  backdrop-filter: blur(0px);
+  transition-property: background-color, backdrop-filter, display, overlay;
+  transition-duration: 0.24s;
+  transition-timing-function: ease-out;
+  transition-behavior: allow-discrete;
+}
+
+dialog.ow-dialog[open]:where(:not([data-closing]))::backdrop {
+  background-color: rgb(30 36 48 / 0.45);
+  backdrop-filter: blur(6px);
+}
+
+@starting-style {
+  dialog.ow-dialog[open]:where(:not([data-closing]))::backdrop {
+    background-color: rgb(30 36 48 / 0);
+    backdrop-filter: blur(0px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  dialog.ow-dialog,
+  dialog.ow-dialog::backdrop {
+    transition-duration: 0.1s;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-hero-float,
+  .animate-ring-slow,
+  .animate-ring-reverse,
+  .animate-pedestal,
+  .animate-panel-slide,
+  .animate-modal-pop {
+    animation: none !important;
+  }
+  * {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* =========================================================
+   @media print: 화이트 A4 이력서 인쇄 모드
+   ========================================================= */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 12mm 14mm;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #111827 !important;
+    min-height: 0 !important;
+    height: auto !important;
+    overflow: visible !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    font-size: 10pt !important;
+    line-height: 1.48 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+
+  .print-break-inside-avoid {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  a {
+    color: #111827 !important;
+    text-decoration: underline !important;
+  }
+}
