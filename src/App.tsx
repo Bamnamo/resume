@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { BottomActionBar } from './components/BottomActionBar';
+import { HeroTypography } from './components/HeroTypography';
 import { LobbyMenu, PRIMARY_LOBBY_MENU } from './components/LobbyMenu';
 import { LobbyOverlayPanel } from './components/LobbyOverlayPanel';
 import { PlayerProfileBadge, PlayerQuickModal } from './components/PlayerProfileBadge';
@@ -93,24 +94,22 @@ export function App() {
 
   return (
     <>
-      <div className="no-print relative flex min-h-screen w-full flex-col overflow-x-clip bg-[#151822] text-white lg:h-screen lg:overflow-hidden">
-        {/* 풀-블리드 오버워치 키아트 배경 (중앙 3D 모델링 제거) */}
+      <div className="no-print relative flex min-h-screen w-full flex-col overflow-x-clip bg-[#141518] text-white lg:h-screen lg:overflow-hidden">
+        {/* decocode.cz 스타일 매트 다크 배경 + 우측 은은한 기하학 원호 라인 */}
         <div
-          className={`pointer-events-none absolute inset-0 transition-all duration-300 ${
-            hasOpenOverlay ? 'scale-[1.02] brightness-75 blur-[4px]' : 'scale-100 brightness-100'
-          }`}
+          className="pointer-events-none absolute inset-0 overflow-hidden"
           aria-hidden="true"
         >
-          <img
-            src="./lobby-bg.jpg"
-            alt=""
-            fetchPriority="high"
-            decoding="async"
-            className="h-full w-full object-cover object-[64%_center]"
+          <div className="absolute -right-[18%] -top-[22%] h-[92vh] w-[92vh] rounded-full border border-white/[0.06]" />
+          <div className="absolute right-[6%] bottom-[-28%] h-[64vh] w-[64vh] rounded-full border border-[#F99E1A]/10" />
+          <div
+            className="absolute inset-0 opacity-30"
+            style={{
+              backgroundImage:
+                'linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px)',
+              backgroundSize: '64px 64px',
+            }}
           />
-          {/* 좌측 메뉴 가독성용 자연스러운 비네팅 그라데이션 */}
-          <div className="absolute inset-0 bg-gradient-to-r from-[#111521]/82 via-[#111521]/28 to-transparent" />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-black/25" />
         </div>
 
         {/* 최상단 바: 좌측 버전 + PORTFOLIO 타이틀, 우측 컴팩트 플레이어 바 */}
@@ -120,7 +119,7 @@ export function App() {
               5.0.0 - BAMNAMO
             </span>
             <div className="mt-1 flex items-center gap-2">
-              <span className="font-ow text-2xl font-extrabold tracking-[0.14em] text-white uppercase drop-shadow-[0_2px_8px_rgba(0,0,0,0.6)] sm:text-3xl">
+              <span className="font-ow text-2xl font-extrabold tracking-[0.14em] text-white uppercase sm:text-3xl">
                 PORTFOLIO
               </span>
             </div>
@@ -132,14 +131,23 @@ export function App() {
           />
         </header>
 
-        {/* 메인 영역: 좌측 오버워치 2단 계층 메뉴만 깔끔히 배치 */}
-        <main className="relative z-10 flex flex-1 items-center px-4 py-8 sm:px-8 lg:px-10 lg:py-0">
-          <LobbyMenu
-            activeSection={activeSection}
-            onSelectSection={handleSelectSection}
-            onPrintResume={handlePrintResume}
-            onOpenProfileModal={() => setIsProfileModalOpen(true)}
-          />
+        {/* 메인 영역: 좌측 오버워치 메뉴 유지 + 우측 decocode.cz 스타일 타이포그래피 */}
+        <main className="relative z-10 mx-auto grid w-full max-w-[1600px] flex-1 grid-cols-1 items-center gap-10 px-4 py-8 sm:px-8 lg:grid-cols-[290px_minmax(0,1fr)] lg:gap-8 lg:px-10 lg:py-0">
+          <div className="order-2 lg:order-1">
+            <LobbyMenu
+              activeSection={activeSection}
+              onSelectSection={handleSelectSection}
+              onPrintResume={handlePrintResume}
+              onOpenProfileModal={() => setIsProfileModalOpen(true)}
+            />
+          </div>
+
+          <div className="order-1 lg:order-2">
+            <HeroTypography
+              dimmed={hasOpenOverlay}
+              onSelectSection={handleSelectSection}
+            />
+          </div>
         </main>
 
         {/* 최하단 초슬림 게임 단축키 바 */}
