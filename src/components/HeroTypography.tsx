@@ -33,35 +33,35 @@ export function HeroTypography({ dimmed, onSelectSection }: HeroTypographyProps)
       {/* 초대형 우정렬 3단 엇갈림 타이포그래피 + 좌측 상단 기울어진 라임 배지 */}
       <div className="relative">
         {/* 참고 사이트와 반대로 좌측 상단에 배치한 기울어진 라임 배지 */}
-        <div className="mb-4 inline-block sm:mb-0 sm:absolute sm:left-0 sm:top-4 lg:top-6">
+        <div className="mb-4 inline-block sm:mb-0 sm:absolute sm:left-0 sm:top-2 lg:top-4">
           <span className="inline-block -rotate-[5deg] bg-[#D9F93E] px-3.5 py-1.5 font-mono text-[11px] font-bold tracking-[0.08em] text-[#111318] uppercase shadow-sm">
             LOADING -60% · ERRORS 0
           </span>
         </div>
 
-        <h1 className="font-ow text-right font-extrabold uppercase leading-[0.84] tracking-[-0.025em] select-none">
-          <span className="block text-[clamp(3.6rem,8.8vw,8.4rem)] text-white">
+        <h1 className="font-ow text-right font-extrabold uppercase leading-[0.82] tracking-[-0.03em] select-none">
+          <span className="block whitespace-nowrap text-[clamp(3.6rem,11vw,197px)] text-white">
             BUILT FOR
           </span>
 
-          <span className="mt-1 flex items-center justify-end gap-5 pr-[10%] sm:pr-[16%] lg:pr-[20%]">
+          <span className="mt-1 flex items-center justify-end gap-5 pr-[8%] sm:pr-[14%] lg:pr-[16%]">
             <span
               className="hidden h-px flex-1 bg-[#F99E1A]/85 sm:block"
               aria-hidden="true"
             />
-            <span className="text-[clamp(3.6rem,8.8vw,8.4rem)] text-[#F99E1A]">
+            <span className="whitespace-nowrap text-[clamp(3.6rem,11vw,197px)] text-[#F99E1A]">
               SPEED
             </span>
           </span>
 
-          <span className="mt-1 block text-[clamp(3.6rem,8.8vw,8.4rem)] text-white">
+          <span className="mt-1 block whitespace-nowrap text-[clamp(3.6rem,11vw,197px)] text-white">
             &amp; CRAFT<span className="text-[#D9F93E]">.</span>
           </span>
         </h1>
       </div>
 
       {/* 하단 우정렬 2줄 서브 카피 + 빠른 액션 버튼 */}
-      <div className="mt-7 flex flex-col items-end gap-5 text-right sm:mt-9 sm:flex-row-reverse sm:items-end sm:justify-between">
+      <div className="mt-5 flex flex-col items-end gap-4 text-right sm:mt-6 sm:flex-row-reverse sm:items-end sm:justify-between">
         <p className="max-w-md text-sm leading-relaxed text-white/75 sm:text-base">
           <span className="block font-semibold text-white">
             웹 퍼블리싱의 정교함 위에 React 엔지니어링을 더합니다.
