@@ -1,4 +1,4 @@
-import type { CSSProperties } from 'react';
+import { useState, type CSSProperties } from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import { LobbySection } from '../data/resumeData';
 
@@ -14,6 +14,9 @@ interface HeroTypographyProps {
  * - 스티커 배지: 참고 사이트(우측)와 반대로 좌측 상단 배치
  */
 export function HeroTypography({ dimmed, onSelectSection }: HeroTypographyProps) {
+  // 마우스가 진입(onMouseEnter)할 때만 증가시켜 아웃(mouseleave) 시 재실행되는 CSS :hover 부작용을 방지
+  const [glitchRun, setGlitchRun] = useState(0);
+
   return (
     <section
       aria-label="메인 타이포그래피 소개"
@@ -40,8 +43,12 @@ export function HeroTypography({ dimmed, onSelectSection }: HeroTypographyProps)
           </span>
         </div>
 
-        <h1 className="glitch-group font-ow text-right font-extrabold uppercase leading-[0.82] tracking-[-0.03em] select-none">
+        <h1
+          onMouseEnter={() => setGlitchRun((prev) => prev + 1)}
+          className="font-ow text-right font-extrabold uppercase leading-[0.82] tracking-[-0.03em] select-none"
+        >
           <span
+            key={`l1-${glitchRun}`}
             data-glitch
             data-text="BUILT FOR"
             style={{ '--glitch-delay': '80ms' } as CSSProperties}
@@ -56,6 +63,7 @@ export function HeroTypography({ dimmed, onSelectSection }: HeroTypographyProps)
               aria-hidden="true"
             />
             <span
+              key={`l2-${glitchRun}`}
               data-glitch
               data-text="SPEED"
               style={{ '--glitch-delay': '200ms' } as CSSProperties}
@@ -67,6 +75,7 @@ export function HeroTypography({ dimmed, onSelectSection }: HeroTypographyProps)
 
           <span className="mt-1 block whitespace-nowrap text-[clamp(3.6rem,11vw,197px)] text-white">
             <span
+              key={`l3-${glitchRun}`}
               data-glitch
               data-text="& CRAFT"
               style={{ '--glitch-delay': '320ms' } as CSSProperties}
