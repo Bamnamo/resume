@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import { LobbySection } from '../data/resumeData';
 
@@ -39,8 +40,13 @@ export function HeroTypography({ dimmed, onSelectSection }: HeroTypographyProps)
           </span>
         </div>
 
-        <h1 className="font-ow text-right font-extrabold uppercase leading-[0.82] tracking-[-0.03em] select-none">
-          <span className="block whitespace-nowrap text-[clamp(3.6rem,11vw,197px)] text-white">
+        <h1 className="glitch-group font-ow text-right font-extrabold uppercase leading-[0.82] tracking-[-0.03em] select-none">
+          <span
+            data-glitch
+            data-text="BUILT FOR"
+            style={{ '--glitch-delay': '80ms' } as CSSProperties}
+            className="inline-block whitespace-nowrap text-[clamp(3.6rem,11vw,197px)] text-white"
+          >
             BUILT FOR
           </span>
 
@@ -49,13 +55,26 @@ export function HeroTypography({ dimmed, onSelectSection }: HeroTypographyProps)
               className="hidden h-px flex-1 bg-[#F99E1A]/85 sm:block"
               aria-hidden="true"
             />
-            <span className="whitespace-nowrap text-[clamp(3.6rem,11vw,197px)] text-[#F99E1A]">
+            <span
+              data-glitch
+              data-text="SPEED"
+              style={{ '--glitch-delay': '200ms' } as CSSProperties}
+              className="inline-block whitespace-nowrap text-[clamp(3.6rem,11vw,197px)] text-[#F99E1A]"
+            >
               SPEED
             </span>
           </span>
 
           <span className="mt-1 block whitespace-nowrap text-[clamp(3.6rem,11vw,197px)] text-white">
-            &amp; CRAFT<span className="text-[#D9F93E]">.</span>
+            <span
+              data-glitch
+              data-text="& CRAFT"
+              style={{ '--glitch-delay': '320ms' } as CSSProperties}
+              className="inline-block"
+            >
+              &amp; CRAFT
+            </span>
+            <span className="text-[#D9F93E]">.</span>
           </span>
         </h1>
       </div>

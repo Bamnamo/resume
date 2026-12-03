@@ -281,6 +281,88 @@ dialog.ow-dialog[open]:where(:not([data-closing]))::backdrop {
   }
 }
 
+/* decocode.cz 스타일 step-end clip-path 글리치 효과 (font-ow 히어로 전용) */
+@keyframes decocodeGlitch {
+  0% {
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+    clip-path: inset(8% 0 62%);
+    translate: -0.05em;
+  }
+  35% {
+    clip-path: inset(48% 0 28%);
+    translate: 0.06em;
+  }
+  60% {
+    clip-path: inset(70% 0 6%);
+    translate: -0.03em;
+  }
+  80%,
+  100% {
+    opacity: 0;
+    clip-path: inset(0 0 100%);
+    translate: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-glitch] {
+    position: relative;
+  }
+
+  [data-glitch]::before,
+  [data-glitch]::after {
+    content: attr(data-text) / "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    animation: 0.45s step-end var(--glitch-delay, 0ms) 1 normal both running decocodeGlitch;
+  }
+
+  [data-glitch]::before {
+    color: #F99E1A;
+  }
+
+  [data-glitch]::after {
+    color: #00C3FF;
+    animation-direction: reverse;
+    animation-delay: calc(var(--glitch-delay, 0ms) + 60ms);
+  }
+
+  /* 마우스를 올리면 글리치가 한 번 더 재발동하도록 키프레임 이름 전환 */
+  .glitch-group:hover [data-glitch]::before,
+  .glitch-group:hover [data-glitch]::after {
+    animation-name: decocodeGlitchHover;
+  }
+}
+
+@keyframes decocodeGlitchHover {
+  0% {
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+    clip-path: inset(8% 0 62%);
+    translate: -0.05em;
+  }
+  35% {
+    clip-path: inset(48% 0 28%);
+    translate: 0.06em;
+  }
+  60% {
+    clip-path: inset(70% 0 6%);
+    translate: -0.03em;
+  }
+  80%,
+  100% {
+    opacity: 0;
+    clip-path: inset(0 0 100%);
+    translate: 0;
+  }
+}
+
 /* =========================================================
    @media print: 화이트 A4 이력서 인쇄 모드
    ========================================================= */
